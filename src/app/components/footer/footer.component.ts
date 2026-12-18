@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { LocalizationService } from 'src/app/services/localization.service';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   standalone: false,
@@ -12,7 +12,7 @@ export class FooterComponent implements OnInit {
 
   time: string = "00:00";
 
-  constructor(public localizationService: LocalizationService) { }
+  constructor(public translate: TranslateService) { }
 
   ngOnInit() {
     setInterval(() => {

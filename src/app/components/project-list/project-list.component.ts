@@ -1,5 +1,4 @@
 import {Component, OnInit} from '@angular/core';
-import { LocalizationService } from 'src/app/services/localization.service';
 import { ProjectsService } from 'src/app/services/projects.service';
 
 @Component({
@@ -10,5 +9,5 @@ import { ProjectsService } from 'src/app/services/projects.service';
 })
 export class ProjectListComponent {
 
-  constructor(public localizationService: LocalizationService, public projectsService: ProjectsService) { }
+  constructor(public projectsService: ProjectsService) { }
 }

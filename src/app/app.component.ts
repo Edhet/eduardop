@@ -1,6 +1,5 @@
-import { LocalizationService } from 'src/app/services/localization.service';
 import { Component, OnInit } from '@angular/core';
-import Languages from './models/languages.model';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   standalone: false,
@@ -11,20 +10,23 @@ import Languages from './models/languages.model';
 export class AppComponent implements OnInit {
   title = 'Eduardo P.';
 
-  constructor(private localizationService: LocalizationService) { }
+  constructor(private translate: TranslateService) { }
 
   ngOnInit() {
-    if (localStorage.getItem("lang") == "en") {
-      this.localizationService.changeLanguage(Languages.ENGLISH);
+    this.translate.onLangChange.subscribe(({ lang }) => {
+      document.documentElement.setAttribute('lang', lang);
+      localStorage.setItem('lang', lang);
+    });
+
+    const storedLang = localStorage.getItem('lang');
+    if (storedLang === 'en' || storedLang === 'pt') {
+      this.translate.use(storedLang);
     }
-    else if (localStorage.getItem("lang") == "pt") {
-      this.localizationService.changeLanguage(Languages.PORTUGUESE);
+    else if (window.navigator.language.slice(0, 2) === 'pt') {
+      this.translate.use('pt');
     }
     else {
-      if (window.navigator.language.slice(0, 2) == "pt")
-        this.localizationService.changeLanguage(Languages.PORTUGUESE);
-      else
-        this.localizationService.changeLanguage(Languages.ENGLISH);
+      this.translate.use('en');
     }
   }
 }

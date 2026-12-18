@@ -1,9 +1,9 @@
 <div class="my-auto font-extrabold leading-tight" style="font-size: 12vmin;">
-    <p>{{localizationService.introductionContent.sectionHeader}}</p>
-    
-    <p class="w-fit" *ngIf="localizationService.currentLanguage == LANGUAGES.PORTUGUESE">{{localizationService.introductionContent.sectionBody}}</p>
+    <p>{{ 'intro.sectionHeader' | translate }}</p>
+
+    <p class="w-fit" *ngIf="translate.currentLang() == 'pt'">{{ 'intro.sectionBody' | translate }}</p>
 
     <h2 class="whitespace-nowrap" style="font-size: 12vmin; text-align: justify;" [@changed]="animationState">{{feature.tagName}}</h2>
-    
-    <p class="w-fit" *ngIf="localizationService.currentLanguage == LANGUAGES.ENGLISH">{{localizationService.introductionContent.sectionBody}}</p>
+
+    <p class="w-fit" *ngIf="translate.currentLang() == 'en'">{{ 'intro.sectionBody' | translate }}</p>
 </div>

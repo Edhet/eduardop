@@ -1,5 +1,5 @@
 <section class="slowFade relative mt-24 md:mt-32 mx-6 md:mx-0">
-  <h2 class="mb-2 font-bold text-4xl lg:text-6xl text-black dark:text-white uppercase">{{localizationService.projectHeader}}</h2>
+  <h2 class="mb-2 font-bold text-4xl lg:text-6xl text-black dark:text-white uppercase">{{ 'projects.sectionHeader' | translate }}</h2>
 
   <div class="py-3 md:backdrop-blur-sm">
     <div class="flex gap-2 flex-wrap mb-6">
@@ -18,7 +18,7 @@
     </div>
   </div>
 
-  <p class="quickFade font-light text-black dark:text-white my-24 text-xl text-center" *ngIf="projectsService.projectList.length <= 0">{{localizationService.emptyQueryText}}</p>
+  <p class="quickFade font-light text-black dark:text-white my-24 text-xl text-center" *ngIf="projectsService.projectList.length <= 0">{{ 'emptyQueryText' | translate }}</p>
   <div class="flex flex-col lg:grid lg:grid-cols-2 gap-7">
     <app-project-card *ngFor="let project of projectsService.projectList" [projectInfo]="project"></app-project-card>
   </div>

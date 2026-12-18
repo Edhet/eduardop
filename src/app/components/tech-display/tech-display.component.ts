@@ -1,9 +1,8 @@
 import { animate, state, style, transition, trigger } from '@angular/animations';
 import { Component, OnInit } from '@angular/core';
-import Languages from 'src/app/models/languages.model';
 import Tag from 'src/app/models/tag.model';
-import { LocalizationService } from 'src/app/services/localization.service';
 import { ProjectsService } from 'src/app/services/projects.service';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   standalone: false,
@@ -32,12 +31,11 @@ import { ProjectsService } from 'src/app/services/projects.service';
 })
 export class TechDisplayComponent implements OnInit {
   private readonly TEXT_CHANGE_TIME = 1250;
-  public readonly LANGUAGES = Languages;
 
   public animationState: string = "entering";
   public feature: Tag = this.projectService.filters[0];
 
-  constructor(public localizationService: LocalizationService, public projectService: ProjectsService) { }
+  constructor(public translate: TranslateService, public projectService: ProjectsService) { }
 
   async ngOnInit() {
     await this.changeText();
@@ -48,12 +46,12 @@ export class TechDisplayComponent implements OnInit {
     while (true) {
       this.animationState = "entering"
       await new Promise((resolve) => setTimeout(resolve, 125));
-      
+
       this.animationState = "waiting"
       this.feature = this.projectService.filters[tagIndex];
       tagIndex = (tagIndex + 1) % this.projectService.filters.length;
       await new Promise((resolve) => setTimeout(resolve, this.TEXT_CHANGE_TIME));
-      
+
       this.animationState = "leaving"
       await new Promise((resolve) => setTimeout(resolve, 125));
     }

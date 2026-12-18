@@ -1,5 +1,7 @@
-import { LocalizationService } from '../../services/localization.service';
 import { Component } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
+import { Observable } from 'rxjs';
+import { Event } from '../../models/event.model';
 
 @Component({
   standalone: false,
@@ -8,6 +10,9 @@ import { Component } from '@angular/core';
   styleUrls: ['./skills-and-experience.component.css']
 })
 export class SkillsAndExperienceComponent {
+  public events$: Observable<Event[]>;
 
-  constructor(public localizationService: LocalizationService) { }
+  constructor(public translate: TranslateService) {
+    this.events$ = this.translate.stream('events');
+  }
 }

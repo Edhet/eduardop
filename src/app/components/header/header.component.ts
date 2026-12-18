@@ -1,7 +1,6 @@
 import { animate, state, style, transition, trigger } from "@angular/animations";
 import { Component, OnInit } from "@angular/core";
-import Languages from "src/app/models/languages.model";
-import { LocalizationService } from "src/app/services/localization.service";
+import { TranslateService } from "@ngx-translate/core";
 
 @Component({
   standalone: false,
@@ -26,25 +25,24 @@ import { LocalizationService } from "src/app/services/localization.service";
 export class HeaderComponent implements OnInit {
   readonly SELECTED_STYLE = ``;
   readonly UNSELECTED_STYLE = `text-neutral-500`;
-  readonly LANGUAGES = Languages;
 
   private readonly THEME_KEY_NAME = 'theme';
 
   themeBtnAnimationState = 'small';
 
-  constructor(public localizationService: LocalizationService) { }
+  constructor(public translate: TranslateService) { }
 
   ngOnInit() {
     const storedThemeSetting = localStorage.getItem(this.THEME_KEY_NAME);
-    if (storedThemeSetting && storedThemeSetting === 'dark' 
+    if (storedThemeSetting && storedThemeSetting === 'dark'
       || (!storedThemeSetting && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)
     ) {
       this.setTheme('dark');
     }
   }
 
-  changeLanguage(language: Languages) {
-    this.localizationService.changeLanguage(language);
+  changeLanguage(language: string) {
+    this.translate.use(language);
   }
 
   async changeTheme() {

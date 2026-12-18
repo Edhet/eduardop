@@ -1,6 +1,6 @@
 import { ProjectsService } from '../../services/projects.service';
 import { Component, OnInit } from '@angular/core';
-import { LocalizationService } from 'src/app/services/localization.service';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   standalone: false,
@@ -17,14 +17,14 @@ export class HeroComponent implements OnInit {
   public projectImage: string = "./assets/alphaJunior.jpg";
   private index = 0;
 
-  constructor(public localizationService: LocalizationService, public projectService: ProjectsService) {}
+  constructor(public translate: TranslateService, public projectService: ProjectsService) {}
 
   ngOnInit() {
     this.projectImages = this.projectService.projectList.map(p => p.image);
 
     setInterval(() => {
       this.projectImage = this.projectImages[this.index];
-      this.index = (this.index + 1) % this.projectImages.length; 
+      this.index = (this.index + 1) % this.projectImages.length;
     }, 600);
   }
 }
