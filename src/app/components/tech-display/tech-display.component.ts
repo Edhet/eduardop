@@ -6,6 +6,7 @@ import { LocalizationService } from 'src/app/services/localization.service';
 import { ProjectsService } from 'src/app/services/projects.service';
 
 @Component({
+  standalone: false,
   selector: 'app-tech-display',
   templateUrl: './tech-display.component.html',
   styleUrls: ['./tech-display.component.css'],

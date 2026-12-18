@@ -4,6 +4,7 @@ import { LocalizationService } from 'src/app/services/localization.service';
 import { ProjectsService } from 'src/app/services/projects.service';
 
 @Component({
+  standalone: false,
   selector: 'app-project-card',
   templateUrl: './project-card.component.html',
   styleUrls: ['./project-card.component.css']

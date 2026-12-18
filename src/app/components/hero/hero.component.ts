@@ -3,6 +3,7 @@ import { Component, OnInit } from '@angular/core';
 import { LocalizationService } from 'src/app/services/localization.service';
 
 @Component({
+  standalone: false,
   selector: 'app-hero',
   templateUrl: './hero.component.html',
   styleUrls: ['./hero.component.css']

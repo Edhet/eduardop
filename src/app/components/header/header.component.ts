@@ -4,6 +4,7 @@ import Languages from "src/app/models/languages.model";
 import { LocalizationService } from "src/app/services/localization.service";
 
 @Component({
+  standalone: false,
   selector: 'app-header',
   templateUrl: './header.component.html',
   styleUrls: ['./header.component.css'],
