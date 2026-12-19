@@ -13,6 +13,7 @@ import { ProjectCardComponent } from './components/project-card/project-card.com
 import { TechDisplayComponent } from './components/tech-display/tech-display.component';
 import { HeroComponent } from './components/hero/hero.component';
 import { HeaderComponent } from './components/header/header.component';
+import { FadeInDirective } from './directives/fade-in.directive';
 
 @NgModule({
   declarations: [
@@ -24,6 +25,7 @@ import { HeaderComponent } from './components/header/header.component';
     ProjectCardComponent,
     TechDisplayComponent,
     HeaderComponent,
+    FadeInDirective,
   ],
   imports: [
     BrowserModule,

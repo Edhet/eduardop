@@ -10,12 +10,10 @@ import { TranslateService } from "@ngx-translate/core";
   animations: [
     trigger('clicked', [
       state('small', style({
-        width: '1.5rem',
-        height: '1.5rem',
+        transform: 'scale(1)',
       })),
       state('big', style({
-        width: '1.8rem',
-        height: '1.8rem',
+        transform: 'scale(1.2)',
       })),
       transition('small => big', animate('125ms')),
       transition('big => small', animate('125ms')),

@@ -1,4 +1,4 @@
-<a *ngIf="projectInfo" href="{{projectInfo.url}}" target="_blank" class="quickFade flex flex-col text-black dark:text-white rounded-2xl relative">
+<a *ngIf="projectInfo" href="{{projectInfo.url}}" target="_blank" appFadeIn="quick" class="flex flex-col text-black dark:text-white rounded-2xl relative">
   <div class="relative h-fit w-fit">
     <div class="rounded-full absolute z-10 bg-white/50 dark:bg-black/50 p-4 px-6 top-3 left-3 backdrop-blur-md text-lg" *ngIf="projectInfo.deployed">{{ 'projects.deployedMsg' | translate }}</div>
     <img src="{{projectInfo.image}}" class="w-full bg-cover min-h-[20rem] md:min-h-[28rem] max-h-full object-cover brightness-75 rounded-2xl" [alt]="projectInfo.name + ' project image'">
