@@ -40,7 +40,8 @@
         "Improved accessibility compliance of an Angular mobile app to ~90% across assisted navigation flows, meeting usability standards.",
         "Delivered measurable platform improvements on schedule, maintaining 99.9% uptime with all code passing SonarQube quality gates at 99% coverage."
       ],
-      "image": "bradesco.jpg"
+      "image": "bradesco.jpg",
+      "logo": "./assets/svg/companies/bradesco.svg"
     },
     {
       "header": "MJV Innovation & Technology",
@@ -54,7 +55,8 @@
         "Maintained full project visibility using Atlassian Jira for task management, Confluence for documentation, and Bamboo and SonarQube for CI/CD and code quality.",
         "Delivered 5 new platform features on schedule, contributing to a system serving around 20 thousand corporate banking users and maintaining 99.9% uptime — with all code passing SonarQube quality gates at 99% coverage."
       ],
-      "image": "mjv.jpg"
+      "image": "mjv.jpg",
+      "logo": "./assets/svg/companies/mjv.svg"
     },
     {
       "header": "BNDES",
@@ -69,7 +71,8 @@
         "Contributed to a new HR demands platform built on Microsoft Power Platform, integrating with SharePoint lists and Power Automate.",
         "Delivered 6 new features and resolved 2 incidents over the internship, contributing to a system used by 14 internal analysts with ~20% reduction in workflow time reduction."
       ],
-      "image": "bndes.jpg"
+      "image": "bndes.jpg",
+      "logo": "./assets/svg/companies/bndes.svg"
     }
   ]
 }

@@ -40,7 +40,8 @@
         "Melhorei a conformidade de acessibilidade de um aplicativo mobile em Angular para ~90% nos fluxos de navegação assistida, atendendo aos padrões de usabilidade.",
         "Entreguei melhorias mensuráveis na plataforma dentro do prazo, mantendo 99,9% de uptime, com todo o código aprovado nos quality gates do SonarQube e 99% de cobertura de testes."
       ],
-      "image": "bradesco.jpg"
+      "image": "bradesco.jpg",
+      "logo": "./assets/svg/companies/bradesco.svg"
     },
     {
       "header": "MJV Innovation & Technology",
@@ -54,7 +55,8 @@
         "Mantive total visibilidade do projeto utilizando o Atlassian Jira para gestão de tarefas, o Confluence para documentação, e Bamboo e SonarQube para CI/CD e qualidade de código.",
         "Entreguei 5 novas funcionalidades na plataforma dentro do prazo, contribuindo para um sistema que atende cerca de 20 mil usuários de corporate banking, mantendo 99,9% de uptime, com todo o código aprovado nos quality gates do SonarQube e 99% de cobertura de testes."
       ],
-      "image": "mjv.jpg"
+      "image": "mjv.jpg",
+      "logo": "./assets/svg/companies/mjv.svg"
     },
     {
       "header": "BNDES",
@@ -69,7 +71,8 @@
         "Contribuí para uma nova plataforma de demandas de RH construída na Microsoft Power Platform, integrada a listas do SharePoint e ao Power Automate.",
         "Entreguei 6 novas funcionalidades e resolvi 2 incidentes durante o estágio, contribuindo para um sistema utilizado por 14 analistas internos, com redução de ~20% no tempo dos fluxos de trabalho."
       ],
-      "image": "bndes.jpg"
+      "image": "bndes.jpg",
+      "logo": "./assets/svg/companies/bndes.svg"
     }
   ]
 }
