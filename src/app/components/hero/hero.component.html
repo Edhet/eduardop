@@ -1,10 +1,15 @@
-<div class="min-h-fit h-svh text-black dark:text-white">
+<div class="min-h-fit h-svh text-black dark:text-white overflow-x-clip">
   <div class="slowFade flex flex-col px-4 md:px-12 lg:px-24 2xl:px-[10%] h-full min-h-fit pt-4 pb-5">
 
     <div class="md:min-h-fit font-bold flex flex-col md:flex-row flex-wrap justify-between gap-6">
       <app-tech-display class="min-w-fit lg:min-w-[65%]"></app-tech-display>
 
-      <img class="object-cover bg-cover rounded-2xl md:my-auto max-w-[30%] min-w-[30%] aspect-4/3 pointer-events-none brightness-95" [src]="projectImage" alt="Project showcase">
+      <div class="relative md:my-auto max-w-[30%] min-w-[30%] aspect-4/3 pointer-events-none">
+        <img *ngFor="let slide of slides; trackBy: trackBySlideId"
+             [src]="slide.src"
+             class="heroCarouselImage absolute inset-0 w-full h-full object-cover bg-cover rounded-2xl brightness-95"
+             alt="Project showcase">
+      </div>
     </div>
 
     <div class="mt-auto pt-6">

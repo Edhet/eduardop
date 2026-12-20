@@ -1,0 +1,29 @@
+/* Each slide lives for 3 cycles (3 * 1500ms = 4.5s), matching the
+   tech display text change cadence (125ms in + 1250ms hold + 125ms out).
+   It fades in at the front drifting slightly downward, holds, then
+   slides back to the right while scaling down and fading away. */
+.heroCarouselImage {
+  animation: heroCarousel 4.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}
+
+@keyframes heroCarousel {
+  0% {
+    opacity: 0;
+    transform: translate(0%, -8%) scale(1);
+  }
+
+  16.67% {
+    opacity: 1;
+    transform: translate(0%, 0%) scale(1);
+  }
+
+  33.33% {
+    opacity: 1;
+    transform: translate(0%, 1.5%) scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(25%, 8%) scale(0.82);
+  }
+}
