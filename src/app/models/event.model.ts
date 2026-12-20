@@ -3,5 +3,6 @@ export interface Event {
     description: string,
     date: string,
     bulletPoints: string[],
-    image: string
+    image: string,
+    logo: string
 }
