@@ -2,7 +2,7 @@
   {
     "name": "Bradesco Empresas e Negócios",
     "type": "Mobile",
-    "image": "./assets/brad-pdpj.png",
+    "image": "./assets/brad-pdpj.webp",
     "url": "https://banco.bradesco/html/pessoajuridica/app-empresas-e-negocios/",
     "deployed": true,
     "tags": [
@@ -36,7 +36,7 @@
   {
     "name": "Alpha Junior",
     "type": "Web",
-    "image": "./assets/alphaJunior.jpg",
+    "image": "./assets/alphaJunior.webp",
     "url": "https://alpha-junior-preview.vercel.app/",
     "deployed": true,
     "tags": [
@@ -47,7 +47,7 @@
   {
     "name": "DuCacau",
     "type": "Web",
-    "image": "./assets/ducacau.png",
+    "image": "./assets/ducacau.webp",
     "url": "https://edhet.github.io/ChocolateStore-Frontend",
     "deployed": true,
     "tags": [
@@ -63,7 +63,7 @@
   {
     "name": "Workout App",
     "type": "Web",
-    "image": "./assets/workoutApp.png",
+    "image": "./assets/workoutApp.webp",
     "url": "https://edhet.github.io/workout-app/",
     "deployed": true,
     "tags": [
@@ -76,7 +76,7 @@
   {
     "name": "Weather App",
     "type": "Web",
-    "image": "./assets/weatherApp.png",
+    "image": "./assets/weatherApp.webp",
     "url": "https://edhet.github.io/weather-app/",
     "deployed": true,
     "tags": [
@@ -88,7 +88,7 @@
   {
     "name": "Gym System",
     "type": "Web",
-    "image": "./assets/gymSystem.png",
+    "image": "./assets/gymSystem.webp",
     "url": "https://github.com/Edhet/Gym-System/",
     "deployed": false,
     "tags": [
@@ -102,7 +102,7 @@
   {
     "name": "Enem Questions",
     "type": "Web",
-    "image": "./assets/enem-questions.png",
+    "image": "./assets/enem-questions.webp",
     "url": "https://github.com/Edhet/enem-questions",
     "deployed": false,
     "tags": [
@@ -119,7 +119,7 @@
   {
     "name": "Trello Clone",
     "type": "Web",
-    "image": "./assets/trello-clone.png",
+    "image": "./assets/trello-clone.webp",
     "url": "https://github.com/Edhet/trello-clone",
     "deployed": false,
     "tags": [
@@ -133,7 +133,7 @@
   {
     "name": "Rust Algorithms",
     "type": "CLI",
-    "image": "./assets/rustAlgo.png",
+    "image": "./assets/rustAlgo.webp",
     "url": "https://github.com/Edhet/rust-algo",
     "deployed": false,
     "tags": [
@@ -143,7 +143,7 @@
   {
     "name": "Rust Programs",
     "type": "CLI",
-    "image": "./assets/rustProg.png",
+    "image": "./assets/rustProg.webp",
     "url": "https://github.com/Edhet/rust-prog",
     "deployed": false,
     "tags": [
@@ -153,7 +153,7 @@
   {
     "name": "Python Projects",
     "type": "CLI",
-    "image": "./assets/pyProj.png",
+    "image": "./assets/pyProj.webp",
     "url": "https://github.com/Edhet/py-proj",
     "deployed": false,
     "tags": [
