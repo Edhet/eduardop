@@ -33,6 +33,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
   private clockInterval?: ReturnType<typeof setInterval>;
 
   showIdentity = false;
+  identityAnimated = false;
   private readonly onScroll = () => {
     const shouldShow = window.scrollY > 0;
     if (shouldShow !== this.showIdentity) {
@@ -56,6 +57,15 @@ export class HeaderComponent implements OnInit, OnDestroy {
 
     this.onScroll();
     window.addEventListener('scroll', this.onScroll, { passive: true });
+
+    // Enable the opacity transition only after the first paint so the
+    // header doesn't animate on initial load.
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        this.identityAnimated = true;
+        this.cdr.markForCheck();
+      });
+    });
   }
 
   ngOnDestroy() {
