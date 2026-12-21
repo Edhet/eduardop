@@ -3,7 +3,8 @@
     "firstName": "eduardo",
     "surname": "pinheiro",
     "email": "eduardopfrei@gmail.com",
-    "contactText": "Contact"
+    "contactText": "Contact",
+    "location": "Brazil"
   },
   "aboutMe": {
     "sectionHeader": "About Me",
