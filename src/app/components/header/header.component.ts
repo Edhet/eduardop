@@ -1,5 +1,5 @@
 import { animate, state, style, transition, trigger } from "@angular/animations";
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit } from "@angular/core";
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit } from "@angular/core";
 import { TranslateService } from "@ngx-translate/core";
 
 @Component({
@@ -21,13 +21,25 @@ import { TranslateService } from "@ngx-translate/core";
     ])
   ]
 })
-export class HeaderComponent implements OnInit {
+export class HeaderComponent implements OnInit, OnDestroy {
   readonly SELECTED_STYLE = ``;
   readonly UNSELECTED_STYLE = `text-neutral-500`;
 
   private readonly THEME_KEY_NAME = 'theme';
 
   themeBtnAnimationState = 'small';
+
+  time = '00:00';
+  private clockInterval?: ReturnType<typeof setInterval>;
+
+  showIdentity = false;
+  private readonly onScroll = () => {
+    const shouldShow = window.scrollY > 0;
+    if (shouldShow !== this.showIdentity) {
+      this.showIdentity = shouldShow;
+      this.cdr.markForCheck();
+    }
+  };
 
   constructor(public translate: TranslateService, private readonly cdr: ChangeDetectorRef) { }
 
@@ -38,6 +50,30 @@ export class HeaderComponent implements OnInit {
     ) {
       this.setTheme('dark');
     }
+
+    this.setClockTime();
+    this.clockInterval = setInterval(() => this.setClockTime(), 1000);
+
+    this.onScroll();
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+  }
+
+  ngOnDestroy() {
+    if (this.clockInterval) {
+      clearInterval(this.clockInterval);
+    }
+    window.removeEventListener('scroll', this.onScroll);
+  }
+
+  private setClockTime() {
+    const now = new Date(new Date().toLocaleString('en', { timeZone: 'America/Sao_Paulo' }));
+    this.time = `${this.formatNumber(now.getHours())}:${this.formatNumber(now.getMinutes())}`;
+    this.cdr.markForCheck();
+  }
+
+  private formatNumber(n: number) {
+    const s = n.toString();
+    return s.length == 1 ? `0${s}` : s;
   }
 
   changeLanguage(language: string) {
