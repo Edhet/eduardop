@@ -1,9 +1,10 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   standalone: false,
   selector: 'app-footer',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './footer.component.html',
   styleUrls: ['./footer.component.css']
 })
@@ -12,7 +13,7 @@ export class FooterComponent implements OnInit {
 
   time: string = "00:00";
 
-  constructor(public translate: TranslateService) { }
+  constructor(public translate: TranslateService, private readonly cdr: ChangeDetectorRef) { }
 
   ngOnInit() {
     setInterval(() => {
@@ -23,6 +24,7 @@ export class FooterComponent implements OnInit {
   setClockTime() {
     const now = new Date(new Date().toLocaleString('en', {timeZone: 'America/Sao_Paulo'}));
     this.time = `${this.formatNumber(now.getHours())}:${this.formatNumber(now.getMinutes())}`;
+    this.cdr.markForCheck();
   }
 
   private formatNumber(n: number) {

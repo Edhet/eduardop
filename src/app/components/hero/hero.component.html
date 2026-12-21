@@ -7,6 +7,7 @@
       <div class="relative md:my-auto max-w-[30%] min-w-[30%] aspect-4/3 pointer-events-none">
         <img *ngFor="let slide of slides; trackBy: trackBySlideId"
              [src]="slide.src"
+             decoding="async"
              class="heroCarouselImage absolute inset-0 w-full h-full object-cover bg-cover rounded-2xl brightness-95"
              alt="Project showcase">
       </div>

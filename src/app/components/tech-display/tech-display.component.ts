@@ -1,5 +1,5 @@
 import { animate, state, style, transition, trigger } from '@angular/animations';
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import Tag from 'src/app/models/tag.model';
 import { ProjectsService } from 'src/app/services/projects.service';
 import { TranslateService } from '@ngx-translate/core';
@@ -7,6 +7,7 @@ import { TranslateService } from '@ngx-translate/core';
 @Component({
   standalone: false,
   selector: 'app-tech-display',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './tech-display.component.html',
   styleUrls: ['./tech-display.component.css'],
   animations: [
@@ -35,7 +36,7 @@ export class TechDisplayComponent implements OnInit {
   public animationState: string = "entering";
   public feature: Tag = this.projectService.filters[0];
 
-  constructor(public translate: TranslateService, public projectService: ProjectsService) { }
+  constructor(public translate: TranslateService, public projectService: ProjectsService, private readonly cdr: ChangeDetectorRef) { }
 
   async ngOnInit() {
     await this.changeText();
@@ -45,14 +46,17 @@ export class TechDisplayComponent implements OnInit {
     let tagIndex = 0;
     while (true) {
       this.animationState = "entering"
+      this.cdr.markForCheck();
       await new Promise((resolve) => setTimeout(resolve, 125));
 
       this.animationState = "waiting"
       this.feature = this.projectService.filters[tagIndex];
+      this.cdr.markForCheck();
       tagIndex = (tagIndex + 1) % this.projectService.filters.length;
       await new Promise((resolve) => setTimeout(resolve, this.TEXT_CHANGE_TIME));
 
       this.animationState = "leaving"
+      this.cdr.markForCheck();
       await new Promise((resolve) => setTimeout(resolve, 125));
     }
   }

@@ -1,10 +1,11 @@
 import { animate, state, style, transition, trigger } from "@angular/animations";
-import { Component, OnInit } from "@angular/core";
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit } from "@angular/core";
 import { TranslateService } from "@ngx-translate/core";
 
 @Component({
   standalone: false,
   selector: 'app-header',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './header.component.html',
   styleUrls: ['./header.component.css'],
   animations: [
@@ -28,7 +29,7 @@ export class HeaderComponent implements OnInit {
 
   themeBtnAnimationState = 'small';
 
-  constructor(public translate: TranslateService) { }
+  constructor(public translate: TranslateService, private readonly cdr: ChangeDetectorRef) { }
 
   ngOnInit() {
     const storedThemeSetting = localStorage.getItem(this.THEME_KEY_NAME);
@@ -56,6 +57,7 @@ export class HeaderComponent implements OnInit {
 
     await new Promise((resolve) => setTimeout(resolve, 250));
     this.themeBtnAnimationState = 'small';
+    this.cdr.markForCheck();
   }
 
   private setTheme(theme: 'dark' | 'light') {

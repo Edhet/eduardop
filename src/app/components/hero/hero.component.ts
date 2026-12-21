@@ -1,10 +1,11 @@
 import { ProjectsService } from '../../services/projects.service';
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   standalone: false,
   selector: 'app-hero',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './hero.component.html',
   styleUrls: ['./hero.component.css']
 })
@@ -21,7 +22,7 @@ export class HeroComponent implements OnInit {
   private index = 0;
   private nextSlideId = 0;
 
-  constructor(public translate: TranslateService, public projectService: ProjectsService) {}
+  constructor(public translate: TranslateService, public projectService: ProjectsService, private readonly cdr: ChangeDetectorRef) {}
 
   ngOnInit() {
     this.projectImages = this.projectService.projectList.map(p => p.image);
@@ -41,6 +42,8 @@ export class HeroComponent implements OnInit {
     if (this.slides.length > this.MAX_VISIBLE_SLIDES) {
       this.slides.shift();
     }
+
+    this.cdr.markForCheck();
   }
 
   trackBySlideId(_index: number, slide: { id: number; src: string }) {

@@ -33,7 +33,7 @@ import { FadeInDirective } from './directives/fade-in.directive';
     TranslatePipe
   ],
   providers: [
-    provideZoneChangeDetection(),
+    provideZoneChangeDetection({ eventCoalescing: true, runCoalescing: true }),
     provideHttpClient(),
     provideTranslateService({
       loader: provideTranslateHttpLoader({
